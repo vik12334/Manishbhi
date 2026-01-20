@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Kuchupuchu ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Sacramento&display=swap" rel="stylesheet">
+    <style>
+        /* CORE STYLING */
+        body {
+            margin: 0;
+            padding: 0;
+            /* Pastel pink background */
+            background-color: #ffe6e6;
+            font-family: 'Nunito', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px; /* Mobile size */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* CARD DESIGN */
+        .card {
+            background: white;
+            width: 85%;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 182, 193, 0.4);
+            text-align: center;
+            position: absolute;
+            transition: all 0.4s ease-in-out;
+        }
+
+        .hidden {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        /* IMAGES */
+        img {
+            width: 140px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        /* TEXT STYLES */
+        h1 {
+            font-size: 22px;
+            color: #ff4d6d;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background: #ffb3c1;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 179, 193, 0.5);
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            background: #ff4d6d;
+            transform: scale(1.05);
+        }
+
+        /* PAGE 5: The 'Why I Love You' List */
+        .love-list {
+            text-align: left;
+            list-style: none;
+            padding: 0;
+        }
+
+        .love-list li {
+            background: #fff0f3;
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+
+        .love-list li::before {
+            content: '🌸';
+            margin-right: 10px;
+        }
+
+        /* PAGE 6: The Letter */
+        .letter-header {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cursive-title {
+            font-family: 'Sacramento', cursive;
+            font-size: 38px;
+            color: #ff4d6d;
+            margin: 10px 0 20px 0;
+        }
+
+        .promise-list {
+            text-align: left;
+            padding-left: 10px;
+        }
+
+        .promise-list p {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        /* YES/NO BUTTONS */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        #noBtn {
+            position: absolute;
+            background: #ddd;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="index.mpeg" type="audio/mp3">
+    </audio>
+
+    <div class="container">
+
+        <div id="page1" class="card">
+            <img src="index.jpyg" alt="hello kitty">
+            <h1>Hey, I have something for you</h1>
+            <p>Don't forget I'm the one who loves you the most...<br>and I want to ask you something <span class="highlight">a little extra special.</span> 🤍</p>
+            <button class="btn" onclick="startMusicAndNext(2)">OKAY 💗</button>
+        </div>
+
+        <div id="page2" class="card hidden">
+            <img src="index.jprg" alt="love">
+            <h1>You make life magic</h1>
+            <p>Every silly laugh, every late-night talk, every moment with you feels like magic.<br><br>My heart has quietly decided that its <span class="highlight">forever home is you.</span> 🏡</p>
+            <button class="btn" onclick="nextPage(3)">Next, baby ➔</button>
+        </div>
+
+        <div id="page3" class="card hidden">
+            <img src="index.jpeg" alt="nervous">
+            <h1>So here I am...</h1>
+            <p>A little nervous, a lot in love, asking the most important question my heart knows.<br><br>Will you let me be your always, your safe place, your forever? 💍❤️</p>
+            <button class="btn" onclick="nextPage(4)">See what I made for you |</button>
+        </div>
+
+        <div id="page4" class="card hidden">
+            <img src="index.jpgg" alt="cute">
+            <h1>Will you be my Valentine?</h1>
+            <p></p>
+            
+            <div class="btn-group">
+                <button class="btn" onclick="nextPage(5)">YES &lt;3</button>
+                <button id="noBtn" class="btn" onmouseover="moveButton()" onclick="moveButton()">NO(</button>
+            </div>
+        </div>
+
+        <div id="page5" class="card hidden">
+            <h1>Why I'm so in love with you 🌈</h1>
+            <ul class="love-list">
+                <li style="background: #fff9c4;">Your smile is my favorite place to be. ✨</li>
+                <li style="background: #e1f5fe;">You make even ordinary days feel like soft, pastel magic.</li>
+                <li style="background: #e8f5e9;">You're my safe place, my comfort zone, and my favorite "It's okay, I'm here".</li>
+                <li style="background: #f3e5f5;">And mostly... because you're you, perfectly and beautifully you. 🌷</li>
+            </ul>
+            <p style="font-size: 12px; margin-top: 10px; color: #aaa;">Tap next to uncover a little more...</p>
+            <button class="btn" onclick="nextPage(6)">Next page</button>
+        </div>
+
+        <div id="page6" class="card hidden">
+            <p class="letter-header">For the girl who will one day be my wife --</p>
+            <div class="cursive-title">Happy Birthday my Kuchupuchu</div>
+            
+            <div class="promise-list">
+                <p>💜 I am already in love with the life we'll share.</p>
+                <p>💜 I am ready to hold your hand through every dream.</p>
+                <p>💜 I am endlessly grateful that my heart chose you.</p>
+                <p>💜 I am walking toward a forever where you are my home.</p>
+            </div>
+            
+            <hr style="border: 0; border-top: 1px dashed #ffb3c1; margin: 15px 0;">
+            <p>One day, I'll ask the big question. Until then -- remember -- <b>It's always you. ❤️</b></p>
+        </div>
+
+    </div>
+
+    <script>
+        // PAGE NAVIGATION
+        function nextPage(pageNumber) {
+            // Hide all cards
+            document.querySelectorAll('.card').forEach(card => {
+                card.classList.add('hidden');
+            });
+            // Show specific card
+            const page = document.getElementById('page' + pageNumber);
+            page.classList.remove('hidden');
+        }
+
+        // MUSIC START
+        function startMusicAndNext(page) {
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log("Click required for music"));
+            nextPage(page);
+        }
+
+        // NO BUTTON RUN AWAY LOGIC
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const card = document.querySelector('.card');
+            
+            // Calculate boundaries so it stays inside the card (or near it)
+            const maxWidth = window.innerWidth - 100;
+            const maxHeight = window.innerHeight - 100;
+
+            const randomX = Math.random() * maxWidth;
+            const randomY = Math.random() * maxHeight;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+    </script>
+</body>
+</html>
